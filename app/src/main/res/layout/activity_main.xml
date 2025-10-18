@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.drawerlayout.widget.DrawerLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/drawer_layout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <!-- Main content with toolbar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <androidx.appcompat.widget.Toolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            android:background="?attr/colorPrimary"
+            android:theme="@style/ThemeOverlay.AppCompat.ActionBar"
+            app:popupTheme="@style/ThemeOverlay.AppCompat.Light" />
+
+        <!-- Your main content view below toolbar -->
+        <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+            xmlns:app="http://schemas.android.com/apk/res-auto"
+            xmlns:tools="http://schemas.android.com/tools"
+            android:id="@+id/main"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:padding="16dp"
+            tools:context=".MainActivity"
+            android:background="@drawable/app_bg_3"
+            android:paddingTop="?attr/actionBarSize"
+            >
+
+            <!-- Type Spinner (top center) -->
+            <Spinner
+                android:id="@+id/typeSpinner"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:layout_constraintTop_toTopOf="parent"
+                android:layout_marginTop="96dp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:background="@drawable/measure_spinner"
+                android:popupBackground="@color/measure_blue_light"/>
+
+            <!-- Left Spinner -->
+            <Spinner
+                android:id="@+id/spinnerLeft"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toTopOf="@id/shareButton"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toStartOf="@id/spinnerRight"
+                app:layout_constraintHorizontal_chainStyle="spread"
+                android:layout_marginEnd="8dp"
+                android:background="@drawable/measure_spinner"
+                android:popupBackground="@color/measure_blue_light"/>
+
+            <!-- Right Spinner -->
+            <Spinner
+                android:id="@+id/spinnerRight"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toTopOf="@id/shareButton"
+                app:layout_constraintStart_toEndOf="@id/spinnerLeft"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/measure_spinner"
+                android:popupBackground="@color/measure_blue_light"
+                />
+
+            <!-- Left EditText (under left spinner) -->
+            <EditText
+                android:id="@+id/editTextLeft"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:hint=""
+                android:maxLength="10"
+                android:ems="4"
+                android:maxEms="4"
+                android:background="@drawable/field_background"
+                app:layout_constraintTop_toBottomOf="@id/spinnerLeft"
+                app:layout_constraintStart_toStartOf="@id/spinnerLeft"
+                app:layout_constraintEnd_toEndOf="@id/spinnerLeft"
+                android:layout_marginTop="8dp" />
+
+            <!-- Right EditText (under right spinner) -->
+            <EditText
+                android:id="@+id/editTextRight"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:maxLength="10"
+                android:hint=""
+                android:ems="4"
+                android:maxEms="4"
+                android:background="@drawable/field_background"
+                app:layout_constraintTop_toBottomOf="@id/spinnerRight"
+                app:layout_constraintStart_toStartOf="@id/spinnerRight"
+                app:layout_constraintEnd_toEndOf="@id/spinnerRight"
+                android:layout_marginTop="8dp" />
+
+            <!-- Share Button (bottom center) -->
+            <Button
+                android:id="@+id/shareButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Share"
+                android:background="@drawable/measure_button"
+                android:textColor="@color/measure_blue_light"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:layout_marginBottom="24dp" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </LinearLayout>
+    <!-- Navigation drawer -->
+    <com.google.android.material.navigation.NavigationView
+        android:id="@+id/navigation_view"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:layout_gravity="start"
+        app:menu="@menu/drawer_menu" />
+</androidx.drawerlayout.widget.DrawerLayout>
